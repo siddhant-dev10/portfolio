@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Architectural Editorial Palette */
+  --bg-primary: #f6f5f1;
+  --bg-secondary: #eeebe4;
+  --bg-elevated: rgba(255, 255, 255, 0.78);
+  --bg-elevated-solid: #ffffff;
+  --bg-contrast: #141619;
+  --bg-contrast-card: #1d2025;
+
+  --ink-primary: #141619;
+  --ink-secondary: #484c52;
+  --ink-muted: #70757d;
+  --ink-on-contrast: #f4f2ec;
+  --ink-on-contrast-muted: #a3a8b0;
+
+  --accent-primary: #1d3b3e;
+  --accent-secondary: #8c6d46;
+  --accent-soft: rgba(29, 59, 62, 0.08);
+  --accent-warm-soft: rgba(140, 109, 70, 0.09);
+
+  --border-subtle: rgba(20, 22, 25, 0.09);
+  --border-strong: rgba(20, 22, 25, 0.18);
+  --border-contrast: rgba(244, 242, 236, 0.12);
+
+  --glass-bg: rgba(246, 245, 241, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --shadow-soft: 0 18px 50px -22px rgba(20, 22, 25, 0.12);
+  --shadow-card: 0 10px 30px -15px rgba(20, 22, 25, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #0f1113;
+  --bg-secondary: #16181c;
+  --bg-elevated: rgba(26, 29, 34, 0.76);
+  --bg-elevated-solid: #1a1d22;
+  --bg-contrast: #16191e;
+  --bg-contrast-card: #20242b;
+
+  --ink-primary: #f1efe9;
+  --ink-secondary: #b5b9c0;
+  --ink-muted: #848992;
+  --ink-on-contrast: #f1efe9;
+  --ink-on-contrast-muted: #989ea8;
+
+  --accent-primary: #8fb8b5;
+  --accent-secondary: #c5a477;
+  --accent-soft: rgba(143, 184, 181, 0.12);
+  --accent-warm-soft: rgba(197, 164, 119, 0.12);
+
+  --border-subtle: rgba(241, 239, 233, 0.09);
+  --border-strong: rgba(241, 239, 233, 0.18);
+  --border-contrast: rgba(241, 239, 233, 0.11);
+
+  --glass-bg: rgba(15, 17, 19, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 24px 60px -24px rgba(0, 0, 0, 0.55);
+  --shadow-card: 0 14px 36px -18px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--ink-primary);
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: clip;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::selection {
+    background-color: var(--accent-primary);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle paper/stone grain overlay */
+.editorial-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");
+}
+
+/* Architectural hairline grid */
+.architectural-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+}
+
+/* Glassmorphism panels */
+.glass-surface {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+/* 3D Perspective Card Tilt Micro-Interaction */
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.tilt-card:hover {
+  box-shadow: var(--shadow-soft);
+  border-color: var(--border-strong);
+}
+
+/* Scroll Reveal Animations */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .tilt-card {
+    transition: none;
+  }
+}
+
+/* Dedicated A4 Editorial Print Stylesheet for Resume PDF Export */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-resume {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+}
