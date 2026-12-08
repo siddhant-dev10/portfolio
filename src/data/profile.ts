@@ -137,12 +137,12 @@ export const PROFILE = {
     eyebrow: "02 / Commercial Experience",
     yearsLabel: "2 Years",
     role: "Accountancy & Business Administration",
-    organization: "[Employer / Organization Name — Placeholder]",
-    isOrganizationPlaceholder: true,
-    period: "[Start Date – End Date — Placeholder]",
-    isPeriodPlaceholder: true,
-    location: "[Location / Mode — Placeholder]",
-    isLocationPlaceholder: true,
+    organization: "RK Enterprises",
+    isOrganizationPlaceholder: false,
+    period: "",
+    isPeriodPlaceholder: false,
+    location: "",
+    isLocationPlaceholder: false,
     intro:
       "Two years of direct responsibility across commercial documentation, financial records, and administrative coordination—establishing high precision under real operational timelines.",
     pillars: [

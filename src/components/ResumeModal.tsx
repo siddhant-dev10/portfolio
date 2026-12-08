@@ -127,7 +127,8 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 {PROFILE.experience.role} — {PROFILE.experience.organization}
               </p>
               <span className="text-[11px] font-medium text-[#484c52]">
-                {PROFILE.experience.yearsLabel} · {PROFILE.experience.period}
+                {PROFILE.experience.yearsLabel}
+                {PROFILE.experience.period ? ` · ${PROFILE.experience.period}` : ""}
               </span>
             </div>
             <ul className="mt-1.5 list-disc pl-5 space-y-0.5 text-xs text-[#2a2d31]">

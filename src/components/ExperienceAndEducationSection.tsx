@@ -48,25 +48,26 @@ export function ExperienceAndEducationSection() {
                   {PROFILE.experience.role}
                 </h2>
 
-                {/* Organization & Dates (Clearly Marked Editable Placeholders) */}
-                <div className="mt-5 rounded-2xl border border-[var(--border-contrast)] bg-[var(--bg-contrast-card)] p-4 space-y-2.5">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5 text-sm font-medium text-[var(--ink-on-contrast)]">
-                      <Building2 className="h-4 w-4 text-[#c5a477] shrink-0" />
-                      <span>{PROFILE.experience.organization}</span>
-                    </div>
-                    {PROFILE.experience.isOrganizationPlaceholder && (
-                      <span className="shrink-0 rounded-full border border-dashed border-white/25 px-2 py-0.5 font-mono-tabular text-[10px] uppercase tracking-wider text-[var(--ink-on-contrast-muted)]">
-                        Editable
-                      </span>
-                    )}
+                {/* Organization */}
+                <div className="mt-5 rounded-2xl border border-[var(--border-contrast)] bg-[var(--bg-contrast-card)] p-4">
+                  <div className="flex items-center gap-2.5 text-sm font-medium text-[var(--ink-on-contrast)]">
+                    <Building2 className="h-4 w-4 text-[#c5a477] shrink-0" />
+                    <span>{PROFILE.experience.organization}</span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pl-6.5 text-xs font-mono-tabular text-[var(--ink-on-contrast-muted)]">
-                    <span>{PROFILE.experience.period}</span>
-                    <span>·</span>
-                    <span>{PROFILE.experience.location}</span>
-                  </div>
+                  {(PROFILE.experience.period || PROFILE.experience.location) && (
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 pl-6.5 text-xs font-mono-tabular text-[var(--ink-on-contrast-muted)]">
+                      {PROFILE.experience.period && (
+                        <span>{PROFILE.experience.period}</span>
+                      )}
+                      {PROFILE.experience.period && PROFILE.experience.location && (
+                        <span>·</span>
+                      )}
+                      {PROFILE.experience.location && (
+                        <span>{PROFILE.experience.location}</span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 <p className="mt-6 text-base leading-relaxed text-[var(--ink-on-contrast-muted)]">
