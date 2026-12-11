@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { Reveal } from "@/components/Reveal";
+import { downloadCvPdf } from "@/lib/generateCvPdf";
 
 function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -69,6 +70,19 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
   const [senderName, setSenderName] = useState("");
   const [organization, setOrganization] = useState("");
   const [message, setMessage] = useState("");
+  const [downloading, setDownloading] = useState(false);
+
+  const handleCvDownload = async () => {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      await downloadCvPdf();
+    } catch {
+      onOpenResume();
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -270,11 +284,12 @@ export function ContactSection({ onOpenResume }: ContactSectionProps) {
                     </div>
                     <button
                       type="button"
-                      onClick={onOpenResume}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+                      onClick={handleCvDownload}
+                      disabled={downloading}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-secondary)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-primary)] hover:border-[var(--border-strong)] transition-colors cursor-pointer disabled:opacity-70"
                     >
                       <Download className="h-3.5 w-3.5" />
-                      <span>Resume CV</span>
+                      <span>{downloading ? "Generating..." : "Download CV"}</span>
                     </button>
                   </div>
 

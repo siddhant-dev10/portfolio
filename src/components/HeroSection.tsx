@@ -1,23 +1,25 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Download, FileText } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { Ambient3DCanvas } from "@/components/Ambient3DCanvas";
+import { downloadCvPdf } from "@/lib/generateCvPdf";
 
 interface HeroSectionProps {
   onOpenResume: () => void;
 }
 
 export function HeroSection({ onOpenResume }: HeroSectionProps) {
-  const handleResumeDownload = () => {
-    if (PROFILE.personal.resumePdfUrl) {
-      const a = document.createElement("a");
-      a.href = PROFILE.personal.resumePdfUrl;
-      a.download = "Siddhant-Shrivastava-Resume.pdf";
-      a.click();
-    } else {
-      onOpenResume();
+  const [downloading, setDownloading] = useState(false);
+
+  const handleResumeDownload = async () => {
+    if (downloading) return;
+    setDownloading(true);
+    try {
+      await downloadCvPdf();
+    } finally {
+      setDownloading(false);
     }
   };
 
@@ -78,10 +80,11 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
               <button
                 type="button"
                 onClick={handleResumeDownload}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--ink-primary)] px-6 py-3.5 text-sm font-medium text-[var(--bg-primary)] shadow-[var(--shadow-card)] hover:opacity-92 transition-all cursor-pointer"
+                disabled={downloading}
+                className="group inline-flex items-center gap-2.5 rounded-full bg-[var(--ink-primary)] px-6 py-3.5 text-sm font-medium text-[var(--bg-primary)] shadow-[var(--shadow-card)] hover:opacity-92 transition-all cursor-pointer disabled:opacity-70"
               >
                 <Download className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
-                <span>Download Resume</span>
+                <span>{downloading ? "Generating CV..." : "Download CV"}</span>
               </button>
 
               <button
