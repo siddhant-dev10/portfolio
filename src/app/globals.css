@@ -168,31 +168,9 @@
     margin: 14mm;
   }
 
-  * {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-
-  *::selection {
-    background: transparent !important;
-    color: inherit !important;
-  }
-
   body {
     background: #ffffff !important;
     color: #111111 !important;
-  }
-
-  a,
-  a:visited {
-    color: inherit !important;
-    text-decoration: none !important;
-  }
-
-  *:focus,
-  *:focus-visible {
-    outline: none !important;
-    box-shadow: none !important;
   }
 
   .no-print {

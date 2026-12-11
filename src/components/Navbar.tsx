@@ -3,7 +3,6 @@
 import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
-import { downloadCvPdf } from "@/lib/generateCvPdf";
 
 interface NavbarProps {
   onOpenResume: () => void;
@@ -39,7 +38,6 @@ export function Navbar({ onOpenResume }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [downloading, setDownloading] = useState(false);
   const isDark = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
@@ -79,15 +77,14 @@ export function Navbar({ onOpenResume }: NavbarProps) {
     }
   };
 
-  const handleResumeClick = async () => {
-    if (downloading) return;
-    setDownloading(true);
-    try {
-      await downloadCvPdf();
-    } catch {
+  const handleResumeClick = () => {
+    if (PROFILE.personal.resumePdfUrl) {
+      const a = document.createElement("a");
+      a.href = PROFILE.personal.resumePdfUrl;
+      a.download = "Siddhant-Shrivastava-Resume.pdf";
+      a.click();
+    } else {
       onOpenResume();
-    } finally {
-      setDownloading(false);
     }
   };
 
@@ -151,11 +148,10 @@ export function Navbar({ onOpenResume }: NavbarProps) {
             <button
               type="button"
               onClick={handleResumeClick}
-              disabled={downloading}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--ink-primary)] px-4 py-2 text-xs font-medium tracking-wide text-[var(--bg-primary)] hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-70"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--ink-primary)] px-4 py-2 text-xs font-medium tracking-wide text-[var(--bg-primary)] hover:opacity-90 transition-opacity cursor-pointer"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>{downloading ? "Generating..." : "Download CV"}</span>
+              <span>Resume</span>
             </button>
 
             <button
